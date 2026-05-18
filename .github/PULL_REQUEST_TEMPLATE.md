@@ -1,80 +1,84 @@
 <!--
-Thanks for contributing to HireBlue Lion!
-Please fill out this template so reviewers can land your change quickly and safely.
+Thanks for opening a pull request! Please fill out the sections below.
+Lines wrapped in HTML comments are notes for you and will not appear in the PR.
 -->
 
 ## Summary
 
-<!-- One or two sentences: what does this PR do, and why? -->
-
-## Linked issues
-
-<!-- e.g. "Closes #123", "Refs #456". Use "Closes" to auto-close on merge. -->
+<!-- One or two sentences: what does this PR do and why? -->
 
 ## Type of change
 
+<!-- Check all that apply by replacing [ ] with [x] -->
+
 - [ ] Bug fix (non-breaking change that fixes an issue)
 - [ ] New feature (non-breaking change that adds functionality)
-- [ ] Breaking change (fix or feature that would cause existing functionality to change)
-- [ ] Refactor / internal cleanup (no user-visible behavior change)
-- [ ] Documentation
-- [ ] Build, CI, or tooling
-- [ ] Performance
-- [ ] Security
+- [ ] Breaking change (fix or feature that would change existing behavior)
+- [ ] Documentation update
+- [ ] Refactor (no functional change)
+- [ ] Tests only
+- [ ] Build / CI / tooling
+- [ ] Other (describe):
 
-## Checklist
+## Related issues
 
-- [ ] I have read [CONTRIBUTING.md](../CONTRIBUTING.md)
-- [ ] My branch is up to date with `main`
-- [ ] Code follows the existing style (`npm run lint` passes)
-- [ ] Type checks pass (`npm run type-check` / `tsc --noEmit`)
-- [ ] Unit / integration tests pass locally (`npm test`)
-- [ ] New code is covered by tests where reasonable
-- [ ] I have manually exercised the golden path in the browser (UI changes only)
-- [ ] Self-review of the diff is complete
-- [ ] Docs / README / inline comments updated where relevant
-- [ ] No secrets, credentials, or PII committed
+<!-- Use "Closes #123" to auto-close on merge, or "Refs #456" to reference. -->
 
-## Schema / data changes
+Closes #
 
-<!-- Required if this PR touches prisma/schema.prisma, migrations, or seed data. Delete this section otherwise. -->
+## Changes
 
-- [ ] Prisma schema changed — migration generated via `npx prisma migrate dev --name <descriptive-name>`
-- [ ] Migration is **forward-only** and safe to run on production data
-- [ ] Backfill strategy documented below (or N/A)
-- [ ] Rollback plan documented below (or N/A)
-- [ ] Affected indexes / constraints reviewed for lock impact on large tables
-- [ ] `prisma generate` re-run; generated client checked in if applicable
-- [ ] Seed scripts updated where needed
+<!-- Bullet list of the concrete changes in this PR. -->
 
-**Migration name(s):**
-
-**Backfill plan:**
-
-**Rollback plan:**
-
-## Risk assessment
-
-**Blast radius:** <!-- which features, surfaces, or user roles (candidate / employer / agency / admin) are affected? -->
-
-**Risk level:**
-
-- [ ] Low — isolated change, well-covered by tests
-- [ ] Medium — touches shared code paths or user-visible flows
-- [ ] High — schema migration, auth, matching algorithm, billing/invoicing, or compliance-tracking surfaces
-
-**Things reviewers should look at extra carefully:**
-
-<!-- e.g. concurrency, match-score weighting changes, MSA workflow, license/cert validation, payment paths -->
-
-**Rollback strategy if this misbehaves in production:**
-
-<!-- Revert the PR? Feature flag? Manual data fix-up? -->
+-
+-
+-
 
 ## Screenshots / recordings
 
-<!-- For UI changes, include before/after screenshots or a short clip. Delete this section otherwise. -->
+<!-- For UI changes, attach before/after screenshots or a short clip. Delete this section if not applicable. -->
 
-## Additional notes
+## Database / schema changes
 
-<!-- Anything else reviewers should know — follow-ups, known gaps, deferred work. -->
+<!-- If you modified prisma/schema.prisma, describe the migration and any data backfill considerations. Delete if not applicable. -->
+
+- [ ] Migration created via `npx prisma migrate dev --name <name>`
+- [ ] Migration is backward-compatible (or breaking change clearly documented)
+- [ ] No destructive operations on existing data without a backfill plan
+
+## Test plan
+
+<!-- How did you verify this works? Checklist of what a reviewer can run. -->
+
+- [ ] `npm run lint` passes
+- [ ] `npm test` passes
+- [ ] `npm run build` succeeds
+- [ ] Manually verified in dev (steps below)
+
+**Manual verification steps:**
+
+1.
+2.
+3.
+
+## Risk & rollout
+
+<!-- Anything reviewers should know about impact, performance, or rollout? -->
+
+- **Affected user roles:** candidate / employer / recruiter / admin / none
+- **Affected areas:** matching / auth / API / UI / db / build / docs
+- **Backwards compatible?** yes / no
+- **Feature flag or gradual rollout needed?** no / yes (describe)
+
+## Checklist
+
+- [ ] My code follows the project's style and conventions ([CONTRIBUTING.md](../CONTRIBUTING.md))
+- [ ] I have self-reviewed my own diff
+- [ ] I added tests covering my changes (or explained why none are needed)
+- [ ] I updated documentation where applicable
+- [ ] I have not committed secrets, `.env` files, or large binary blobs
+- [ ] Commit messages follow the project convention
+
+## Notes for reviewers
+
+<!-- Anything specific you'd like reviewers to focus on or be aware of? Delete if nothing to add. -->
