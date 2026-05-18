@@ -1,0 +1,107 @@
+name: Feature Request
+description: Suggest a new feature or enhancement.
+title: "[Feature]: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing an idea! Please describe the problem you're trying to solve, not just the solution.
+        For large features, please discuss in an issue or Discussion **before** opening a PR.
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Pre-flight checks
+      options:
+        - label: I have searched existing issues and discussions to confirm this is not already proposed.
+          required: true
+        - label: I have reviewed the project README and roadmap to confirm this fits the project's direction.
+          required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What problem are you trying to solve? Who is affected?
+      placeholder: As a recruiter, I currently can't ... which forces me to ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How would you like this to work? Mockups, sketches, or code snippets welcome.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: What other approaches did you consider? Why did you discard them?
+
+  - type: dropdown
+    id: role
+    attributes:
+      label: User role(s) this benefits
+      multiple: true
+      options:
+        - Candidate
+        - Employer
+        - Recruiter
+        - Admin
+        - All users
+        - Maintainers / contributors
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - Matching algorithm
+        - Assessment / quadrant
+        - Job posting / applications
+        - Recruiter pipeline / heatmap
+        - Admin tooling
+        - PDF / reporting
+        - Email / notifications
+        - Integrations (Google, SendGrid, etc.)
+        - Database / schema
+        - API
+        - UI / UX
+        - Build / tooling / DX
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Perceived priority
+      description: How urgent does this feel?
+      options:
+        - "Nice to have"
+        - "Would significantly improve workflow"
+        - "Blocking my use of the platform"
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
+      description: Screenshots, references to similar tools, links to related issues, etc.
+
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Contribution
+      options:
+        - label: I'd be willing to help implement this feature.
+        - label: I'd be willing to help test this feature once implemented.
