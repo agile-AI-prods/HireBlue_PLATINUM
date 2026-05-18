@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions & Discussions
+    url: https://github.com/agile-AI-prods/HireBlue_PLATINUM/discussions
+    about: Ask questions, share ideas, or get help from the community.
+  - name: Security Vulnerabilities
+    url: https://github.com/agile-AI-prods/HireBlue_PLATINUM/security/advisories/new
+    about: Report a security issue privately — please do NOT open a public issue.
+  - name: Documentation
+    url: https://github.com/agile-AI-prods/HireBlue_PLATINUM#readme
+    about: Read the project README and contributor guide.
