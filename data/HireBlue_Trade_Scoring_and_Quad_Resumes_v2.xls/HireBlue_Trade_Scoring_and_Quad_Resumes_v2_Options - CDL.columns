@@ -1,0 +1,6 @@
+"name","type","length","leftDigits","rightDigits"
+"QuestionKey","STRING","3","0","0"
+"Question","STRING","53","0","0"
+"Quadrant","STRING","26","0","0"
+"Option","STRING","43","0","0"
+"Score","INTEGER","1","1","0"

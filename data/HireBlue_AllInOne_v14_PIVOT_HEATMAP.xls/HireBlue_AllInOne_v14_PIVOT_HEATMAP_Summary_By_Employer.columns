@@ -1,0 +1,7 @@
+"name","type","length","leftDigits","rightDigits"
+"Employer_ID","STRING","4","0","0"
+"Employer","STRING","41","0","0"
+"count","INTEGER","2","2","0"
+"mean","DECIMAL","17","2","14"
+"min","DECIMAL","4","2","1"
+"max","DECIMAL","4","2","1"

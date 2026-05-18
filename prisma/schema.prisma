@@ -1,0 +1,847 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// NextAuth.js required models
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  image         String?
+  password      String? // For credentials auth
+  role          String    @default("candidate") // candidate, employer, recruiter, admin
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Google Calendar integration fields
+  googleCalendarAccessToken  String?
+  googleCalendarRefreshToken String?
+  googleCalendarTokenExpiry  DateTime?
+
+  accounts         Account[]
+  sessions         Session[]
+  candidate        Candidate?
+  employer         Employer?
+  recruiter        Recruiter?
+  recruiterInvites RecruiterInvite[] @relation("RecruiterInvites")
+  adminInvites     AdminInvite[]     @relation("AdminInvites")
+
+  // Assessment responses
+  assessmentResponses AssessmentResponse[]
+
+  // Notifications
+  notifications Notification[] @relation("UserNotifications")
+
+  // Recruiter pipeline entries
+  recruiterPipelineEntries RecruiterPipeline[] @relation("RecruiterPipeline")
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// HireBlue Lion Models
+model Candidate {
+  id                      String    @id @default(cuid())
+  userId                  String    @unique
+  firstName               String
+  lastName                String
+  phone                   String?
+  location                String?
+  about                   String?   @db.Text
+  licenseNumber           String?
+  licenseState            String?
+  licenseType             String?
+  licenseExpiry           DateTime?
+  experienceLevel         String? // fresh, junior, senior, expert
+  hourlyRate              Decimal?  @db.Decimal(10, 2)
+  availabilityStatus      String    @default("available")
+  profileCompletion       Int       @default(0)
+  profileCompletionStatus String    @default("basic") // basic, complete, application_ready
+  isVerified              Boolean   @default(false)
+
+  // Additional profile fields (post-onboarding)
+  title           String? // Job title (e.g., "UI Designer")
+  ageRange        String? // e.g., "18-25", "26-35", "36-45", "46-55", "56-65", "65+"
+  gender          String?
+  languages       String[] // Array of languages
+  socialLinkedIn  String?
+  socialTwitter   String?
+  socialFacebook  String?
+  socialInstagram String?
+  socialYouTube   String?
+  portfolioImages String? // JSON array of image URLs
+  profileImage    String? // Main profile picture URL
+
+  // Salary information
+  currentSalaryRange  String? // e.g., "30k~50k" (UI input)
+  currentSalaryMin    Decimal? @db.Decimal(10, 2) // Extracted from range
+  currentSalaryMax    Decimal? @db.Decimal(10, 2) // Extracted from range
+  currentSalaryType   String? // monthly, yearly
+  expectedSalaryRange String? // e.g., "50k~80k" (UI input)
+  expectedSalaryMin   Decimal? @db.Decimal(10, 2) // Extracted from range
+  expectedSalaryMax   Decimal? @db.Decimal(10, 2) // Extracted from range
+  expectedSalaryType  String? // monthly, yearly
+
+  // Education level
+  educationLevel String? // high_school, associate, bachelor, master, doctorate
+
+  // Fit/Quad scoring results
+  intrinsicDriveScore    Int? // 0-100
+  socialFulfillmentScore Int? // 0-100
+  stabilityScore         Int? // 0-100
+  growthValuesScore      Int? // 0-100
+  switchingIntentScore   Int? // 0-100
+  overallFitScore        Int? // 0-100
+  fitAnswers             Json? // Raw answers: {"Q1": "Problem-solving, variety, autonomy", ...}
+
+  // Quadrant Assessment (1-5 scale, matches Excel data)
+  qIntrinsic            Float? // Intrinsic Drive quadrant score (1.0 - 5.0)
+  qGrowth               Float? // Growth Values quadrant score (1.0 - 5.0)
+  qStability            Float? // Stability quadrant score (1.0 - 5.0)
+  qSwitching            Float? // Switching Intent quadrant score (1.0 - 5.0)
+  assessmentCompleted   Boolean   @default(false)
+  assessmentCompletedAt DateTime?
+
+  // New fields for enhanced matching
+  zipCode          String? // ZIP code for distance calculation
+  latitude         Float? // Latitude for distance calculation (from ZIP lookup)
+  longitude        Float? // Longitude for distance calculation (from ZIP lookup)
+  maxCommuteMiles  Int? // Maximum commute distance
+  preferredShifts  String[] // Preferred shift patterns
+  certifications   String[] // Professional certifications
+  softSkills       String[] // Soft skills
+  workHistory      String?  @db.Text // Work history description
+  contactReadiness String? // When available to start
+  quadrantAnswers  Json? // 16-question quadrant assessment answers
+  quadrantScores   Json? // Calculated quadrant scores
+
+  // Readiness tier
+  readinessTier String? // now, 30d, quarter, year
+
+  // Excel Vision - Missing Fields
+  yearsExperience       Int? // Total years in trade
+  availabilityStartDate DateTime? // When can they start
+  availabilityOTWeekend Boolean   @default(false) // Willing to work OT/weekends
+  workHistoryLast2      String?   @db.Text // Last 2 employers detail
+  professionalSummary   String?   @db.Text // Professional summary/bio
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user                    User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  applications            Application[]
+  documents               Document[]
+  educations              Education[]
+  experiences             Experience[]
+  resumeParses            ResumeParse[]
+  awards                  Award[]
+  skills                  Skill[]
+  candidateCertifications Certification[]
+  introductions           Introduction[]
+  matchScores             MatchScore[]
+  savedJobs               SavedJob[]
+
+  // Pipeline entries for this candidate
+  pipelineEntries RecruiterPipeline[] @relation("CandidatePipeline")
+}
+
+model Employer {
+  id                 String  @id @default(cuid())
+  userId             String  @unique
+  companyName        String
+  contactPerson      String?
+  contactTitle       String?
+  phone              String?
+  email              String?
+  website            String?
+  location           String? // Headquarters location
+  companySize        String?
+  industry           String?
+  companyDescription String? @db.Text
+  companyLogo        String? // URL to logo
+  foundedYear        Int? // Year company was founded
+
+  // Contact & Location details
+  country         String?
+  city            String?
+  completeAddress String? @db.Text
+  latitude        Float? // Latitude for distance calculation (changed from String to Float)
+  longitude       Float? // Longitude for distance calculation (changed from String to Float)
+
+  // Social media links
+  socialLinkedIn  String?
+  socialTwitter   String?
+  socialFacebook  String?
+  socialInstagram String?
+  socialYouTube   String?
+
+  // Onboarding completion tracking
+  onboardingStep     Int     @default(1)
+  onboardingComplete Boolean @default(false)
+  profileCompletion  Int     @default(0)
+
+  // Hiring preferences
+  hiringLocations String[] // Array of hiring locations
+  shiftPatterns   String[] // day, swing, night, weekend
+  commutePolicy   String? // remote, hybrid, onsite
+  commuteRadius   Int? // miles
+
+  // Interview preferences
+  interviewStages String[] // phone, video, onsite, technical
+  interviewLength Int? // minutes
+  responseSLA     Int? // hours to respond
+
+  // Messaging preferences
+  senderName   String?
+  replyToEmail String?
+
+  // Billing (for invoicing)
+  billingEmail   String?
+  billingAddress String?
+  purchaseOrder  String?
+
+  // MSA tracking
+  msaStatus   String    @default("pending") // pending, signed, active
+  msaSignedAt DateTime?
+
+  // Company Culture Quadrant Assessment (1-5 scale)
+  qIntrinsic                   Float? // Company culture - Intrinsic motivation alignment
+  qGrowth                      Float? // Company culture - Growth & development focus
+  qStability                   Float? // Company culture - Stability & security emphasis
+  qSwitching                   Float? // Company culture - Change & innovation tolerance
+  cultureAssessmentCompleted   Boolean   @default(false)
+  cultureAssessmentCompletedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  jobs          Job[]
+  msa           MSA?
+  introductions Introduction[]
+}
+
+model RecruiterInvite {
+  id         String   @id @default(cuid())
+  email      String   @unique
+  token      String   @unique
+  invitedBy  String // Admin user ID who sent the invite
+  territory  String? // Assigned territory
+  commission Float? // Commission rate
+  expiresAt  DateTime
+  isUsed     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  inviter User @relation("RecruiterInvites", fields: [invitedBy], references: [id])
+}
+
+model AdminInvite {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  token     String   @unique
+  invitedBy String // Admin user ID who sent the invite
+  expiresAt DateTime
+  isUsed    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  inviter User @relation("AdminInvites", fields: [invitedBy], references: [id])
+}
+
+model Recruiter {
+  id         String  @id @default(cuid())
+  userId     String  @unique
+  firstName  String
+  lastName   String
+  phone      String?
+  email      String?
+  title      String? // Senior Recruiter, Talent Acquisition Manager, etc.
+  territory  String? // Geographic territory or specialization
+  commission Float? // Commission percentage (e.g., 0.5 = 50% of company take)
+
+  // Performance tracking
+  totalPlacements    Int     @default(0)
+  totalRevenue       Decimal @default(0) @db.Decimal(12, 2)
+  avgTimeToPlacement Int? // days
+
+  // Activity metrics
+  monthlySubmittals Int @default(0)
+  monthlyInterviews Int @default(0)
+  monthlyOffers     Int @default(0)
+
+  // Status
+  isActive Boolean @default(true)
+
+  // Specializations
+  industries   String[] // Array of industries they focus on
+  jobTypes     String[] // Array of job types they handle
+  licenseTypes String[] // Array of license types they understand
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  introductions Introduction[]
+}
+
+model MSA {
+  id         String   @id @default(cuid())
+  employerId String   @unique
+  employer   Employer @relation(fields: [employerId], references: [id])
+
+  status          String  @default("draft") // draft|sent|signed|active|expired|superseded
+  templateVersion String  @default("v1.0")
+  fileUrl         String? // signed PDF in Blob/S3
+
+  feeType             String @default("flat") // flat|percent
+  flatFeeCents        Int? // e.g., 500000 = $5,000
+  percentOfAnnualComp Float? // e.g., 20.0
+  minFeeCents         Int? // optional floor
+  maxFeeCents         Int? // optional cap
+
+  netTermsDays        Int     @default(30)
+  guaranteeDays       Int     @default(30) // replacement/refund window
+  ownershipWindowDays Int     @default(365) // off-platform clause lookback
+  exclusivity         Boolean @default(false)
+
+  effectiveDate DateTime?
+  endDate       DateTime?
+
+  signedAt       DateTime?
+  signedByUserId String?
+  signatureIp    String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Job {
+  id              String  @id @default(cuid())
+  employerId      String
+  title           String
+  trade           String
+  industry        String
+  location        String
+  urgencyLevel    String  @default("medium")
+  description     String? @db.Text
+  workEnvironment String  @default("mixed")
+  workSchedule    String  @default("full-time")
+
+  // Requirements & Licenses
+  experienceLevel         String?
+  licenseRequirements     Json    @default("[]")
+  certifications          Json    @default("[]")
+  safetyRequirements      Json    @default("[]")
+  physicalDemands         Json    @default("[]")
+  additionalRequirements  Json    @default("[]")
+  backgroundCheckRequired Boolean @default(false)
+  drugTestRequired        Boolean @default(false)
+  drivingRecordCheck      Boolean @default(false)
+
+  // Work Details & Schedule
+  salaryMin                Decimal? @db.Decimal(10, 2)
+  salaryMax                Decimal? @db.Decimal(10, 2)
+  payType                  String   @default("hourly")
+  shiftPatterns            Json     @default("[]")
+  workScheduleRequirements Json     @default("[]")
+  overtimeRequired         Boolean  @default(false)
+  weekendWork              Boolean  @default(false)
+  holidayWork              Boolean  @default(false)
+  onCallRequirements       Boolean  @default(false)
+  commuteRadius            Int      @default(25)
+  travelPercentage         Int      @default(0)
+  overnightTravel          Boolean  @default(false)
+  maxTravelDistance        Int      @default(50)
+
+  // Equipment & Environment
+  toolsProvided     Boolean @default(false)
+  equipmentList     Json    @default("[]")
+  benefits          Json    @default("[]")
+  weatherConditions Json    @default("[]")
+  safetyRating      String?
+
+  // Excel Vision - Missing Fields
+  benefitsOffered String[] // Health, 401k, PTO, Bonus, etc.
+  hiringUrgency   String   @default("pipeline") // immediate, 30days, pipeline
+  companySize     String? // Small (<50), Medium (50-500), Large (500+)
+  avgTenure       String? // e.g., "3 years", "5+ years"
+  cultureNotes    String?  @db.Text // Company culture description
+
+  // Interview & Screening
+  interviewStages       Json    @default("[]")
+  interviewLength       Int     @default(60)
+  responseSLA           Int     @default(24)
+  skillsTestRequired    Boolean @default(false)
+  practicalTestRequired Boolean @default(false)
+  referenceCount        Int     @default(2)
+  decisionTimeline      Int     @default(7)
+
+  // Job Quadrant Requirements (1-5 scale - ideal candidate profile)
+  qIntrinsic Float? // Desired intrinsic motivation level
+  qGrowth    Float? // Desired growth orientation
+  qStability Float? // Desired stability preference
+  qSwitching Float? // Desired adaptability level
+
+  // Metadata
+  optimizationApplied Boolean  @default(false)
+  marketInsights      Json?
+  status              String   @default("active")
+  postedAt            DateTime @default(now())
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  employer      Employer       @relation(fields: [employerId], references: [id], onDelete: Cascade)
+  applications  Application[]
+  matchScores   MatchScore[]
+  introductions Introduction[]
+  savedJobs     SavedJob[]
+
+  // Pipeline entries for this job
+  pipelineEntries RecruiterPipeline[] @relation("JobPipeline")
+}
+
+model Application {
+  id          String   @id @default(cuid())
+  jobId       String
+  candidateId String
+  status      String   @default("applied")
+  fitScore    Int?
+  appliedAt   DateTime @default(now())
+
+  job       Job       @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  candidate Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+
+  @@unique([jobId, candidateId])
+}
+
+model Document {
+  id           String   @id @default(cuid())
+  candidateId  String
+  documentType String // 'license', 'resume', 'certification'
+  fileName     String
+  fileUrl      String // Vercel Blob URL
+  fileSize     Int?
+  uploadedAt   DateTime @default(now())
+
+  candidate Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+}
+
+model ResumeParse {
+  id          String   @id @default(cuid())
+  candidateId String
+  documentId  String
+  rawText     String?  @db.Text
+  createdAt   DateTime @default(now())
+
+  candidate Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+}
+
+model Education {
+  id          String    @id @default(cuid())
+  candidateId String
+  school      String
+  degree      String?
+  field       String?
+  startDate   DateTime?
+  endDate     DateTime?
+  isCurrent   Boolean   @default(false)
+  description String?
+
+  candidate Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+}
+
+model Experience {
+  id          String    @id @default(cuid())
+  candidateId String
+  company     String
+  title       String
+  location    String?
+  startDate   DateTime?
+  endDate     DateTime?
+  isCurrent   Boolean   @default(false)
+  description String?
+
+  candidate Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+}
+
+model ProviderLicense {
+  id             String    @id @default(cuid())
+  provider       String    @default("TDLR-MOCK")
+  licenseType    String
+  licenseNumber  String
+  status         String // Active, Expired
+  state          String // Jurisdiction state
+  county         String?
+  issueDate      DateTime?
+  expirationDate DateTime?
+  firstName      String?
+  lastName       String?
+  phone          String?
+  email          String?
+  dateOfBirth    DateTime?
+  city           String?
+  stateFull      String?
+  zipcode        String?
+  source         String? // CSV filename or URL
+  importedAt     DateTime  @default(now())
+
+  @@index([state, licenseNumber])
+}
+
+model Award {
+  id          String   @id @default(cuid())
+  candidateId String
+  title       String
+  issuer      String?
+  year        Int?
+  description String?  @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  candidate Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+}
+
+model Skill {
+  id          String   @id @default(cuid())
+  candidateId String
+  name        String
+  level       String? // e.g., "Beginner", "Intermediate", "Expert"
+  category    String? // e.g., "Technical", "Soft Skills", "Tools"
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  candidate Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+}
+
+model Certification {
+  id           String   @id @default(cuid())
+  candidateId  String
+  name         String // e.g., "OSHA 30-Hour Construction"
+  issuer       String // e.g., "OSHA", "NCCER", "AWS"
+  issueDate    DateTime
+  expiryDate   DateTime
+  credentialId String? // Certificate/License Number
+  status       String   @default("active") // active, expired, pending
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  candidate Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+}
+
+model MatchConfiguration {
+  id                  String   @id @default(cuid())
+  motivationWeight    Float    @default(0.45) // 45%
+  wageWeight          Float    @default(0.20) // 20%
+  commuteWeight       Float    @default(0.15) // 15%
+  shiftWeight         Float    @default(0.10) // 10%
+  certificationWeight Float    @default(0.05) // 5%
+  urgencyWeight       Float    @default(0.05) // 5%
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model TradeWeightOverride {
+  id                  String   @id @default(cuid())
+  trade               String
+  industry            String   @default("default")
+  motivationWeight    Float?
+  wageWeight          Float?
+  commuteWeight       Float?
+  shiftWeight         Float?
+  certificationWeight Float?
+  urgencyWeight       Float?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@unique([trade, industry])
+}
+
+// Recruiter Pipeline Management
+model RecruiterPipeline {
+  id                            String    @id @default(cuid())
+  recruiterId                   String
+  candidateId                   String
+  jobId                         String
+  matchScore                    Decimal   @db.Decimal(5, 2)
+  priority                      String    @default("medium") // high, medium, low
+  status                        String    @default("new") // new, contacted, interviewing, placed, rejected, expired
+  addedToPlacement              DateTime  @default(now())
+  lastAction                    DateTime?
+  notes                         String?
+  strengths                     String[]
+  gaps                          String[]
+  recommendations               String[]
+  estimatedPlacementProbability Int       @default(50) // 0-100%
+  createdAt                     DateTime  @default(now())
+  updatedAt                     DateTime  @updatedAt
+
+  recruiter User      @relation("RecruiterPipeline", fields: [recruiterId], references: [id], onDelete: Cascade)
+  candidate Candidate @relation("CandidatePipeline", fields: [candidateId], references: [id], onDelete: Cascade)
+  job       Job       @relation("JobPipeline", fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@unique([recruiterId, candidateId, jobId])
+  @@index([recruiterId, status])
+  @@index([recruiterId, priority])
+  @@index([matchScore])
+}
+
+// Notifications System
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String // pipeline_update, match_alert, application_update, etc.
+  title     String
+  message   String
+  data      Json? // Additional structured data
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation("UserNotifications", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, read])
+  @@index([createdAt])
+}
+
+model TradeConfiguration {
+  id          String  @id @default(cuid())
+  trade       String  @unique // CDL, Electrician, HVAC, Plumber, Welder
+  displayName String // Human-readable name
+  description String? // Trade description
+
+  // Requirements
+  requiredLicenses  String[] // Required licenses
+  preferredCerts    String[] // Preferred certifications
+  minimumExperience String? // Minimum experience level
+  requiredSkills    String[] // Required skills
+
+  // Preferences
+  availableShifts    String[] // Available shift types
+  travelRequirements String[] // Travel requirements
+  overtimeExpected   Boolean  @default(false)
+
+  // Metadata
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model MarketHeatmapData {
+  id                String   @id @default(cuid())
+  candidateId       String?
+  employerId        String?
+  trade             String
+  industry          String
+  location          String
+  supplyDemandRatio Float // Candidate supply vs employer demand
+  avgMatchScore     Float // Average match scores in this segment
+  competitiveness   String // High, Medium, Low
+  salaryBenchmark   Json? // {min, max, median} salary data
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([trade, industry])
+  @@index([location])
+}
+
+model Introduction {
+  id                 String    @id @default(cuid())
+  employerId         String
+  candidateId        String
+  jobId              String?
+  recruiterId        String? // attribution
+  introducedAt       DateTime  @default(now())
+  ownershipExpiresAt DateTime
+  method             String // submitted|shared|presented
+  assets             Json? // resume doc IDs, watermark token(s)
+  status             String    @default("pending") // pending|accepted|rejected|contacted
+  message            String?   @db.Text // Optional message from candidate/recruiter
+  response           String?   @db.Text // Response from employer
+  respondedAt        DateTime? // When employer responded
+
+  employer  Employer   @relation(fields: [employerId], references: [id])
+  candidate Candidate  @relation(fields: [candidateId], references: [id])
+  recruiter Recruiter? @relation(fields: [recruiterId], references: [id])
+  job       Job?       @relation(fields: [jobId], references: [id])
+
+  @@index([employerId, candidateId])
+}
+
+model Placement {
+  id                 String    @id @default(cuid())
+  employerId         String
+  candidateId        String
+  jobId              String?
+  introductionId     String? // link back if present
+  recruiterId        String? // who made the placement
+  offerAcceptedAt    DateTime
+  startDate          DateTime?
+  annualCompCents    Int? // if fee is % of comp
+  feeCents           Int
+  msaSnapshot        Json // terms used at calc time
+  guaranteeExpiresAt DateTime?
+  invoiceId          String?
+
+  status    String   @default("hired") // hired|replaced|refunded|void
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model MatchScore {
+  id                   String  @id @default(cuid())
+  candidateId          String
+  jobId                String
+  overallScore         Decimal @db.Decimal(5, 2) // 0.00 to 100.00
+  motivationAlignment  Decimal @db.Decimal(5, 2)
+  wageAlignment        Decimal @db.Decimal(5, 2)
+  commuteCompatibility Decimal @db.Decimal(5, 2)
+  shiftCompatibility   Decimal @db.Decimal(5, 2)
+  certificationsBonus  Decimal @db.Decimal(5, 2)
+  urgencyBonus         Decimal @db.Decimal(5, 2)
+  softSkillsBonus      Decimal @default(0) @db.Decimal(5, 2)
+  experienceBonus      Decimal @default(0) @db.Decimal(5, 2)
+  availabilityScore    Decimal @default(0) @db.Decimal(5, 2)
+
+  // Excel Vision - Missing Fields (from Match_Score.csv)
+  distanceMiles    Float? // Est_Distance_Miles - calculated distance between candidate and job
+  commuteOverLimit Boolean @default(false) // Commute_Over_Limit - true if distance > maxCommuteMiles
+
+  strengths          String[] // Array of strength descriptions
+  gaps               String[] // Array of gap descriptions
+  recommendations    String[] // Array of recommendation descriptions
+  notificationSent   Boolean   @default(false) // Track if notification was sent
+  notificationSentAt DateTime? // When notification was sent
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  candidate Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  job       Job       @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@unique([candidateId, jobId])
+  @@index([overallScore])
+  @@index([candidateId])
+  @@index([jobId])
+}
+
+model AssessmentResponse {
+  id           String   @id @default(cuid())
+  userId       String
+  userType     String // 'candidate' or 'employer'
+  trade        String? // For candidates (CDL, Electrician, HVAC, Plumber, Welder)
+  questionId   String // Question identifier (Q1, Q2, etc.)
+  questionText String   @db.Text
+  answer       String   @db.Text
+  quadrant     String // Intrinsic, Growth, Stability, Switching
+  score        Float? // Calculated score for this answer
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  User         User     @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([userType])
+  @@index([trade])
+}
+
+model ZipCentroid {
+  id        String   @id @default(cuid())
+  zipCode   String   @unique
+  latitude  Float
+  longitude Float
+  city      String?
+  state     String?
+  county    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([zipCode])
+  @@index([state])
+}
+
+model Invoice {
+  id          String    @id @default(cuid())
+  employerId  String
+  placementId String    @unique
+  amountCents Int
+  currency    String    @default("USD")
+  status      String    @default("draft") // draft|sent|paid|overdue|void
+  dueDate     DateTime
+  issuedAt    DateTime?
+  paidAt      DateTime?
+  lineItems   Json
+  notes       String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SavedJob {
+  id          String   @id @default(cuid())
+  candidateId String
+  jobId       String
+  notes       String?  @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  candidate Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  job       Job       @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@unique([candidateId, jobId])
+  @@index([candidateId])
+  @@index([jobId])
+}
+
+model ScoringRule {
+  id          String   @id @default(cuid())
+  questionKey String
+  question    String
+  quadrant    String
+  option      String
+  score       Int
+  trade       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([questionKey])
+  @@index([quadrant])
+  @@index([trade])
+}

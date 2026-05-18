@@ -1,0 +1,4 @@
+"name","type","length","leftDigits","rightDigits"
+"ZIP","STRING","85","5","0"
+"Lat","STRING","6","2","3"
+"Lon","STRING","7","2","3"

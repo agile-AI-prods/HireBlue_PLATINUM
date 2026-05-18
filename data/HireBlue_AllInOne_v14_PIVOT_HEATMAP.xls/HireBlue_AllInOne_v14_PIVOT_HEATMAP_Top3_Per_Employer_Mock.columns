@@ -1,0 +1,6 @@
+"name","type","length","leftDigits","rightDigits"
+"Employer_ID","STRING","4","0","0"
+"Employer","STRING","41","0","0"
+"Candidate_ID","STRING","4","0","0"
+"Candidate_Name","STRING","14","0","0"
+"Final_Score","DECIMAL","4","2","1"

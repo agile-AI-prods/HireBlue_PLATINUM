@@ -1,0 +1,130 @@
+/* Tailwind Dark Mode Enhancements */
+
+/* Ensure smooth transitions for all elements */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Dark mode body background */
+.dark body {
+  background-color: #0f172a;
+}
+
+/* Dark mode footer enhancements */
+.dark .main-footer {
+  background-color: #0f172a !important;
+  border-top-color: #374151 !important;
+}
+
+.dark .footer-bottom {
+  background-color: #1f2937 !important;
+  border-top-color: #374151 !important;
+}
+
+/* Dark mode logo adjustments */
+.dark .logo-image {
+  filter: brightness(1.1) contrast(1.1);
+}
+
+/* Dark mode social icons enhancement */
+.dark .footer .social-links a {
+  background-color: #374151 !important;
+  color: #d1d5db !important;
+  border: 1px solid #4b5563 !important;
+}
+
+.dark .footer .social-links a:hover {
+  background-color: #3b82f6 !important;
+  color: #ffffff !important;
+  border-color: #3b82f6 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* Dark mode link hover effects */
+.dark .footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Dark mode responsive adjustments */
+@media (max-width: 768px) {
+  .dark .footer-column {
+    margin-bottom: 2rem;
+  }
+  
+  .dark .footer-bottom .outer-box {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* Dark mode focus states for accessibility */
+.dark .footer a:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Dark mode animation for theme toggle */
+.theme-toggle-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.theme-toggle-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(59, 130, 246, 0.1);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease;
+}
+
+.theme-toggle-btn:active::before {
+  width: 100%;
+  height: 100%;
+}
+
+/* Dark mode scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Dark mode selection colors */
+.dark ::selection {
+  background-color: #3b82f6;
+  color: #ffffff;
+}
+
+.dark ::-moz-selection {
+  background-color: #3b82f6;
+  color: #ffffff;
+}
+
+/* Ensure Tailwind classes take precedence */
+.footer-column {
+  /* Override any existing styles that might conflict */
+  background-color: inherit !important;
+}
+
+/* Specific Tailwind class overrides */
+.bg-gray-800 {
+  background-color: #1f2937 !important;
+}
+
+.dark .bg-gray-800 {
+  background-color: #1f2937 !important;
+}
+
+/* Test classes for debugging */
+.test-red {
+  background-color: red !important;
+  color: white !important;
+  padding: 10px !important;
+  border: 2px solid blue !important;
+}

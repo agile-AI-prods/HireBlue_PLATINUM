@@ -1,0 +1,69 @@
+﻿QuestionKey,Question,Quadrant,Option,Score
+Q1,What do you enjoy most about your work?,Intrinsic Drive,"Problem-solving, variety, autonomy",5
+Q1,What do you enjoy most about your work?,Intrinsic Drive,Helping people / quality results,4
+Q1,What do you enjoy most about your work?,Intrinsic Drive,Steady routine tasks,3
+Q1,What do you enjoy most about your work?,Intrinsic Drive,Not sure / nothing in particular,1
+Q2,What tasks give you energy vs. drain you?,Intrinsic Drive,New challenges energize me,5
+Q2,What tasks give you energy vs. drain you?,Intrinsic Drive,A mix of routine and new,4
+Q2,What tasks give you energy vs. drain you?,Intrinsic Drive,Mostly routine tasks,3
+Q2,What tasks give you energy vs. drain you?,Intrinsic Drive,Easily drained by change,1
+Q3,"Preferred work type (diagnostics, installs, service)?",Intrinsic Drive,Diagnostics / critical cases,5
+Q3,"Preferred work type (diagnostics, installs, service)?",Intrinsic Drive,Installs / procedures,4
+Q3,"Preferred work type (diagnostics, installs, service)?",Intrinsic Drive,Service calls / routine care,3
+Q3,"Preferred work type (diagnostics, installs, service)?",Intrinsic Drive,Prefer to avoid complexity,1
+Q4,What type of manager do you work best with?,Social Fulfillment,Supportive & respectful; clear communicator,5
+Q4,What type of manager do you work best with?,Social Fulfillment,"Hands-off, trusts me",4
+Q4,What type of manager do you work best with?,Social Fulfillment,Very directive,3
+Q4,What type of manager do you work best with?,Social Fulfillment,Confrontational / inconsistent,1
+Q5,How important is recognition/feedback?,Social Fulfillment,Very important (regular recognition),5
+Q5,How important is recognition/feedback?,Social Fulfillment,Somewhat important,4
+Q5,How important is recognition/feedback?,Social Fulfillment,Neutral,3
+Q5,How important is recognition/feedback?,Social Fulfillment,Not important,1
+Q6,Do you like mentoring newer teammates?,Social Fulfillment,"Yes, enjoy mentoring",5
+Q6,Do you like mentoring newer teammates?,Social Fulfillment,"Sometimes, if needed",4
+Q6,Do you like mentoring newer teammates?,Social Fulfillment,Prefer not to,2
+Q6,Do you like mentoring newer teammates?,Social Fulfillment,No,1
+Q7,Do you prefer consistent schedules/routes or variety?,Stability & Predictability,Consistent schedule,4
+Q7,Do you prefer consistent schedules/routes or variety?,Stability & Predictability,Mix of consistent and variety,5
+Q7,Do you prefer consistent schedules/routes or variety?,Stability & Predictability,High variety,4
+Q7,Do you prefer consistent schedules/routes or variety?,Stability & Predictability,No preference,3
+Q8,How important is predictability in pay/hours?,Stability & Predictability,Very important,5
+Q8,How important is predictability in pay/hours?,Stability & Predictability,Somewhat important,4
+Q8,How important is predictability in pay/hours?,Stability & Predictability,Neutral,3
+Q8,How important is predictability in pay/hours?,Stability & Predictability,Not important,1
+Q9,How do you handle last-minute changes?,Stability & Predictability,Adapts easily,5
+Q9,How do you handle last-minute changes?,Stability & Predictability,Usually fine,4
+Q9,How do you handle last-minute changes?,Stability & Predictability,Prefer advance notice,3
+Q9,How do you handle last-minute changes?,Stability & Predictability,Struggle with changes,1
+Q10,Where do you want to grow in 2–3 years?,Growth & Values,"Growth, training, promotion path",5
+Q10,Where do you want to grow in 2–3 years?,Growth & Values,Add certifications / skills,4
+Q10,Where do you want to grow in 2–3 years?,Growth & Values,Stay steady in current role,3
+Q10,Where do you want to grow in 2–3 years?,Growth & Values,Undecided,2
+Q11,Are you interested in leadership/mentoring?,Growth & Values,"Yes, leadership track",5
+Q11,Are you interested in leadership/mentoring?,Growth & Values,"Yes, informal mentoring",4
+Q11,Are you interested in leadership/mentoring?,Growth & Values,Maybe later,3
+Q11,Are you interested in leadership/mentoring?,Growth & Values,No,2
+Q12,What company values matter most to you?,Growth & Values,"Safety, honesty, respect",5
+Q12,What company values matter most to you?,Growth & Values,"Quality, teamwork",4
+Q12,What company values matter most to you?,Growth & Values,Speed / output first,3
+Q12,What company values matter most to you?,Growth & Values,Don't know,1
+Q13,What frustrates you most about your current job?,Switching Intent,Low pay,5
+Q13,What frustrates you most about your current job?,Switching Intent,Unsafe conditions,5
+Q13,What frustrates you most about your current job?,Switching Intent,Bad management / no respect,5
+Q13,What frustrates you most about your current job?,Switching Intent,Chaotic schedules / dispatch,4
+Q13,What frustrates you most about your current job?,Switching Intent,Lack of growth / training,4
+Q13,What frustrates you most about your current job?,Switching Intent,None of these,1
+Q14,What would make you change jobs tomorrow?,Switching Intent,Higher pay,5
+Q14,What would make you change jobs tomorrow?,Switching Intent,Safer environment / better equipment,5
+Q14,What would make you change jobs tomorrow?,Switching Intent,Respectful management / better culture,5
+Q14,What would make you change jobs tomorrow?,Switching Intent,Steadier hours / better schedule,4
+Q14,What would make you change jobs tomorrow?,Switching Intent,Training / certifications paid,4
+Q14,What would make you change jobs tomorrow?,Switching Intent,Nothing right now,1
+Q15,How far are you willing to travel for work?,Switching Intent,Open to relocation,5
+Q15,How far are you willing to travel for work?,Switching Intent,25–50 miles,4
+Q15,How far are you willing to travel for work?,Switching Intent,10–25 miles,3
+Q15,How far are you willing to travel for work?,Switching Intent,Under 10 miles only,1
+Q16,Overtime & shift flexibility?,Switching Intent,Flexible on shifts & OT,5
+Q16,Overtime & shift flexibility?,Switching Intent,Somewhat flexible,4
+Q16,Overtime & shift flexibility?,Switching Intent,Prefer fixed schedule,3
+Q16,Overtime & shift flexibility?,Switching Intent,No OT / fixed only,1

@@ -1,0 +1,4 @@
+"name","type","length","leftDigits","rightDigits"
+"Zip","INTEGER","5","5","0"
+"Lat","DECIMAL","7","2","4"
+"Lon","DECIMAL","8","2","4"

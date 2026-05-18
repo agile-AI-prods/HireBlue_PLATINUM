@@ -1,0 +1,7 @@
+"Key","Default_Weight","Notes"
+"Motivation_Align_Wt","0.45","Quadrant alignment composite weight"
+"Wage_Wt","0.2","Wage alignment weight"
+"Commute_Wt","0.15","Distance/commute weight"
+"Shift_Wt","0.1","Shift compatibility weight"
+"Certs_Soft_Wt","0.05","Certifications + soft skills bonus weight"
+"Urgency_Wt","0.05","Employer urgency weight"

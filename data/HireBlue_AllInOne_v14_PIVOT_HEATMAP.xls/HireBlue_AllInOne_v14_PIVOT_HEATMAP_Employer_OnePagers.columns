@@ -1,0 +1,7 @@
+"name","type","length","leftDigits","rightDigits"
+"Employer","STRING","58","0","0"
+"Candidate_Name","STRING","16","0","0"
+"Trade","STRING","11","0","0"
+"City_State","STRING","14","0","0"
+"Est_Distance_Miles","DECIMAL","4","2","1"
+"Match_%","DECIMAL","4","2","1"

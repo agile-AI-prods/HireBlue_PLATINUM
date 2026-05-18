@@ -1,0 +1,81 @@
+const recruiterMenuData = [
+  {
+    id: 1,
+    name: "Dashboard",
+    icon: "la-home",
+    routePath: "/recruiters-dashboard/dashboard",
+    active: "active",
+  },
+  {
+    id: 2,
+    name: "Candidate Search",
+    icon: "la-search",
+    routePath: "/recruiters-dashboard/candidate-search",
+    active: "",
+  },
+  {
+    id: 3,
+    name: "Market Heatmap",
+    icon: "la-th",
+    routePath: "/recruiters-dashboard/heatmap",
+    active: "",
+  },
+  {
+    id: 4,
+    name: "Pipeline Management",
+    icon: "la-tasks",
+    routePath: "/recruiters-dashboard/unified-pipeline",
+    active: "",
+  },
+  {
+    id: 8,
+    name: "Placements",
+    icon: "la-trophy",
+    routePath: "/recruiters-dashboard/placements",
+    active: "",
+  },
+  {
+    id: 11,
+    name: "Performance",
+    icon: "la-chart-line",
+    routePath: "/recruiters-dashboard/performance",
+    active: "",
+  },
+  {
+    id: 12,
+    name: "Messages",
+    icon: "la-comment-o",
+    routePath: "/recruiters-dashboard/messages",
+    active: "",
+  },
+  {
+    id: 9,
+    name: "Invoices",
+    icon: "la-file-invoice-dollar",
+    routePath: "/recruiters-dashboard/invoices",
+    active: "",
+  },
+  {
+    id: 13,
+    name: "My Profile",
+    icon: "la-user",
+    routePath: "/recruiters-dashboard/my-profile",
+    active: "",
+  },
+  {
+    id: 14,
+    name: "Change Password",
+    icon: "la-lock",
+    routePath: "/recruiters-dashboard/change-password",
+    active: "",
+  },
+  {
+    id: 15,
+    name: "Logout",
+    icon: "la-sign-out",
+    routePath: "/login",
+    active: "",
+  },
+];
+
+export default recruiterMenuData;

@@ -1,0 +1,88 @@
+const employerMenuData = [
+  {
+    id: 1,
+    name: "Dashboard",
+    icon: "la-home",
+    routePath: "/employers-dashboard/dashboard",
+    active: "active",
+  },
+  {
+    id: 2,
+    name: "Complete Setup",
+    icon: "la-check-circle",
+    routePath: "/employers-dashboard/onboarding",
+    active: "",
+  },
+  {
+    id: 5,
+    name: "Smart Job Wizard",
+    icon: "la-magic",
+    routePath: "/employers-dashboard/post-job/wizard",
+    active: "",
+  },
+  {
+    id: 14,
+    name: "Manage Jobs",
+    icon: "la-briefcase",
+    routePath: "/employers-dashboard/manage-jobs",
+    active: "",
+  },
+  {
+    id: 6,
+    name: "All Applicants",
+    icon: "la-file-invoice",
+    routePath: "/employers-dashboard/all-applicants",
+    active: "",
+  },
+  {
+    id: 17,
+    name: "Recruiter Introductions",
+    icon: "la-handshake",
+    routePath: "/employers-dashboard/recruiter-introductions",
+    active: "",
+  },
+  {
+    id: 9,
+    name: "Messages",
+    icon: "la-comment-o",
+    routePath: "/employers-dashboard/messages",
+    active: "",
+  },
+  {
+    id: 15,
+    name: "Culture Assessment",
+    icon: "la-chart-pie",
+    routePath: "/employers-dashboard/culture-assessment",
+    active: "",
+  },
+  {
+    id: 3,
+    name: "Company Profile",
+    icon: "la-user-tie",
+    routePath: "/employers-dashboard/company-profile",
+    active: "",
+  },
+  {
+    id: 11,
+    name: "Change Password",
+    icon: "la-lock",
+    routePath: "/employers-dashboard/change-password",
+    active: "",
+  },
+  {
+    id: 12,
+    name: "Logout",
+    icon: "la-sign-out",
+    routePath: "/login",
+    active: "",
+  },
+  {
+    id: 13,
+    name: "Delete Profile",
+    icon: "la-trash",
+    routePath: "/employers-dashboard/delete-account",
+    active: "",
+  },
+];
+
+export default employerMenuData;

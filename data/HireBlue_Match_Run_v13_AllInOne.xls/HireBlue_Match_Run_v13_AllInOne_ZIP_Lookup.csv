@@ -1,0 +1,7 @@
+"ZIP","Lat","Lon"
+"77001","29.76","-95.369"
+"77002","29.752","-95.37"
+"77003","29.747","-95.353"
+"77004","29.73","-95.36"
+"77005","29.717","-95.429"
+"Paste a full US ZIP → Lat/Lon dataset below. Required headers exactly: ZIP, Lat, Lon.","",""

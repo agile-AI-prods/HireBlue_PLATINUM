@@ -1,0 +1,7 @@
+"HireBlue Matching — All-In-One Workbook (V13)"
+"1) Paste full ZIP→Lat/Lon into ZIP_Lookup (ZIP, Lat, Lon)."
+"2) Fill Employer_ZIP & Candidate_ZIP in All_Matches (Distance_mi auto-calculates)."
+"3) Use Controls: Trade/Employer/Candidate filters, Top N, Flag dropdowns, and Presets."
+"4) Filtered_Matches updates live; Interactive_Charts reflects the filter."
+"5) Employer_Packets pulls Top 10 from Filtered_Matches; export that sheet as PDF."
+"Tip: If you need bulk PDF export, import ExportPacketsModule.bas into an .xlsm copy."

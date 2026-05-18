@@ -1,0 +1,7 @@
+"name","type","length","leftDigits","rightDigits"
+"Trade","STRING","20","0","0"
+"Construction","DECIMAL","4","2","1"
+"Energy","DECIMAL","4","2","1"
+"Facilities","DECIMAL","4","2","1"
+"Logistics","DECIMAL","4","2","1"
+"Manufacturing","DECIMAL","4","2","1"

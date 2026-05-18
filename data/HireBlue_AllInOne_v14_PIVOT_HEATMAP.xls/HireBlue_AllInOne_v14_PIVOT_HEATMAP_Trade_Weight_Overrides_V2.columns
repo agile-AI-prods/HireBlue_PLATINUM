@@ -1,0 +1,8 @@
+"name","type","length","leftDigits","rightDigits"
+"Trade","STRING","19","0","0"
+"Motivation_Align_Wt","DECIMAL","4","1","2"
+"Wage_Wt","DECIMAL","4","1","2"
+"Commute_Wt","DECIMAL","4","1","2"
+"Shift_Wt","DECIMAL","3","1","1"
+"Certs_Soft_Wt","DECIMAL","4","1","2"
+"Urgency_Wt","DECIMAL","4","1","2"

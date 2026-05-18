@@ -1,0 +1,3 @@
+"name","type","length","leftDigits","rightDigits"
+"Score_Band","STRING","9","0","0"
+"Count","INTEGER","3","3","0"

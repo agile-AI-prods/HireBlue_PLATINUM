@@ -1,0 +1,7 @@
+"Key","Value_Default"
+"W_Intrinsic","0.3"
+"W_Growth","0.25"
+"W_Stability","0.3"
+"W_Switching","0.15"
+"Penalty_Shift_Hard","0.25"
+"Penalty_Commute_Over","0.2"
